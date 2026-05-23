@@ -1,0 +1,210 @@
+/* src/App.css */
+body, html {
+  margin: 0;
+  padding: 0;
+  background-color: #000000 !important;
+  color: #00f2fe;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  box-sizing: border-box;
+}
+
+.futuristic-container {
+  height: 100vh;
+  background-color: #000000;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: #000000;
+  border-bottom: 1px solid rgba(0, 242, 254, 0.15);
+  position: relative;
+}
+
+.chat-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #00f2fe;
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.config-btn {
+  position: absolute;
+  right: 24px;
+  background: transparent;
+  border: 1px solid rgba(0, 242, 254, 0.3);
+  color: #00f2fe;
+  border-radius: 4px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.config-btn:hover, .config-btn.active {
+  background: rgba(0, 242, 254, 0.1);
+  box-shadow: 0 0 12px rgba(0, 242, 254, 0.4);
+  border-color: #00f2fe;
+}
+
+.api-panel {
+  position: absolute;
+  top: 70px;
+  right: 24px;
+  background: #000000;
+  border: 1px solid #00f2fe;
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+  border-radius: 4px;
+  padding: 10px;
+  z-index: 10;
+  display: flex;
+  width: 280px;
+}
+
+.api-input {
+  width: 100%;
+  background: #000000;
+  border: 1px solid rgba(0, 242, 254, 0.4);
+  border-radius: 2px;
+  padding: 8px 12px;
+  color: #fff;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+.api-input:focus {
+  outline: none;
+  border-color: #00f2fe;
+}
+
+.messages-box {
+  flex: 1;
+  overflow-y: auto;
+  padding: 30px 10%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #000000;
+}
+
+.messages-box::-webkit-scrollbar {
+  width: 4px;
+}
+.messages-box::-webkit-scrollbar-thumb {
+  background: rgba(0, 242, 254, 0.2);
+}
+
+.message-wrapper {
+  display: flex;
+  width: 100%;
+}
+
+.message-wrapper.user { justify-content: flex-end; }
+.message-wrapper.ai { justify-content: flex-start; }
+
+.message-bubble {
+  max-width: 75%;
+  padding: 12px 18px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.message-wrapper.user .message-bubble {
+  background: rgba(0, 242, 254, 0.08);
+  border-left: 3px solid #00f2fe;
+  color: #e2e8f0;
+}
+
+.message-wrapper.ai .message-bubble {
+  background: rgba(255, 255, 255, 0.02);
+  border-left: 3px solid rgba(255, 255, 255, 0.3);
+  color: #cbd5e1;
+}
+
+.loading-indicator {
+  align-self: flex-start;
+  color: #00f2fe;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 10%;
+  margin-bottom: 15px;
+}
+
+.bottom-bar {
+  background: #000000;
+  border-top: 1px solid rgba(0, 242, 254, 0.15);
+  padding: 20px 10%;
+}
+
+.input-form {
+  display: flex;
+  gap: 12px;
+  background: #000000;
+}
+
+.chat-input {
+  flex: 1;
+  background: #000000;
+  border: 1px solid rgba(0, 242, 254, 0.3);
+  border-radius: 4px;
+  padding: 14px 18px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease;
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: #00f2fe;
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+.send-btn {
+  background: #00f2fe;
+  color: #000000;
+  border: none;
+  border-radius: 4px;
+  padding: 0 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.send-btn:hover {
+  background: #00c8ff;
+  box-shadow: 0 0 12px rgba(0, 242, 254, 0.4);
+}
+
+.send-btn:disabled {
+  background: rgba(0, 242, 254, 0.1);
+  color: rgba(0, 242, 254, 0.3);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.spinning {
+  animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
